@@ -1,0 +1,263 @@
+/* General Styles */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Pacifico&display=swap');
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    background: linear-gradient(135deg, #f3eaff, #e0f7ff);
+    color: #333;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    position: relative;
+    overflow-x: hidden;
+    
+}
+
+body.loaded {
+    opacity: 1;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 3em;
+    color: #7a5afc;
+    text-align: center;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2em;
+    color: #ff6a6a;
+    text-align: center;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Buttons */
+button {
+    padding: 15px 30px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Landing Page */
+#landing {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.btn-timetable {
+    background: #7a5afc;
+    color: white;
+}
+
+.btn-timetable:hover {
+    background: #5e3edb;
+}
+
+.btn-summary {
+    background: #ff8c94;
+    color: white;
+}
+
+.btn-summary:hover {
+    background: #ff6a6a;
+}
+
+#tagline {
+    font-size: 1.4em;
+    font-weight: 600;
+    color: #5e3edb;
+    margin-top: 10px;
+    opacity: 0;
+    animation: fadeIn 1.5s forwards 0.5s;
+    text-shadow: 0px 0px 2px rgba(0,0,0,0.2);
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Sections */
+.section {
+    padding: 60px 20px;
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 15px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.output {
+    background: #f4f0ff;
+    padding: 15px;
+    border-radius: 8px;
+    white-space: pre-line;
+    font-size: 15px;
+    margin-top: 15px;
+}
+
+.copy-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: #7a5afc;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.copy-btn:hover {
+    background: #5e3edb;
+}
+
+
+/* Confetti animation for landing page */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #FFD6A5;
+    opacity: 0.8;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatConfetti 4s linear infinite;
+}
+
+@keyframes floatConfetti {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-800px) rotate(360deg); }
+}
+/* Section-specific backgrounds */
+#landing {
+    background: 
+        linear-gradient(135deg, rgba(243, 234, 255, 0.6), rgba(224, 247, 255, 0.6)),
+        url('../images/study-bg.jpg') no-repeat center center/cover;
+    transition: background 1s ease-in-out;
+}
+
+
+#timetable {
+    background: linear-gradient(135deg, #ffe0e0, #fff0f8);
+    transition: background 1s ease-in-out;
+}
+
+#summary {
+    background: linear-gradient(135deg, #e0fff7, #f0fff9);
+    transition: background 1s ease-in-out;
+}
+
+/* Optional: smooth background change on scroll */
+body {
+    scroll-behavior: smooth;
+}
+
+/* Keep existing floating illustrations and confetti */
+/* Landing page floating icons */
+.landing-illustrations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.landing-icon {
+    position: absolute;
+    width: 50px;
+    opacity: 0.8;
+    animation: floatUpDown 6s ease-in-out infinite;
+}
+
+.float1 { left: 10%; top: 50%; animation-delay: 0s; }
+.float2 { left: 50%; top: 60%; animation-delay: 2s; }
+.float3 { left: 80%; top: 40%; animation-delay: 1s; }
+
+@keyframes floatUpDown {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+/* Landing page subtle glowing circles */
+#landing::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,182,193,0.4), transparent);
+    top: 20%;
+    left: 70%;
+    filter: blur(40px);
+    z-index: 0;
+}
+/* Tiny glow animation for buttons */
+.btn-timetable, .btn-summary {
+    position: relative;
+    transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.btn-timetable:hover, .btn-summary:hover {
+    transform: translateY(-2px);
+    animation: glowPulse 1.5s infinite alternate;
+}
+
+@keyframes glowPulse {
+    0% {
+        box-shadow: 0 0 8px rgba(122, 90, 252, 0.5), 0 0 15px rgba(122, 90, 252, 0.3);
+    }
+    100% {
+        box-shadow: 0 0 15px rgba(122, 90, 252, 0.7), 0 0 25px rgba(122, 90, 252, 0.4);
+    }
+}
+footer {
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+
+#about {
+    background: linear-gradient(135deg, #f0f0ff, #f7f0ff);
+    transition: background 1s ease-in-out;
+}
+

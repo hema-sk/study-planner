@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AceAhead</title>
+    
+    <!-- Favicon fixed -->
+    <link rel="icon" href="{{ url_for('static', filename='logo.png') }}" type="image/png">
+
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./static/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        /* Floating illustrations in background */
+        body::before {
+            content: '';
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: url('./images/floating-books.png'), url('./images/floating-brain.png'), url('./images/floating-pencil.png');
+            background-repeat: no-repeat;
+            background-position: 10% 20%, 70% 10%, 50% 80%;
+            background-size: 80px, 100px, 60px;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Catchy headings */
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3em;
+            color: #7a5afc;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+            margin-bottom: 10px;
+        }
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2em;
+            color: #ff6a6a;
+            text-align: center;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        #tagline {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #5e3edb;
+            text-shadow: 0px 0px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Subtle floating confetti animation */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #FFD6A5;
+            opacity: 0.8;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatConfetti 4s linear infinite;
+        }
+        @keyframes floatConfetti {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-800px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Landing Page -->
+    <div id="landing">
+        <h1>Welcome to AceAhead 📚</h1>
+        <p id="tagline">Your fav companion for smarter study sessions 🤩</p>
+        <p>Organize your studies and summarize notes easily!</p>
+        <!-- Add inside #landing div -->
+
+        <div>
+            <button class="btn-timetable" onclick="scrollToSection('timetable')">Let's Crack It</button>
+            <button class="btn-summary" onclick="scrollToSection('summary')">Get It Easy</button>
+        </div>
+    </div>
+
+    <!-- Timetable Section -->
+    <div id="timetable" class="section">
+        <h2>Generate Your Timetable</h2>
+        <form id="timetable-form">
+            <label for="subject">Subject:</label>
+            <input type="text" id="subject" name="subject" required>
+
+            <label for="topics">Portions / Topics (comma separated):</label>
+            <textarea id="topics" name="topics" rows="4" required></textarea>
+
+            <label for="exam_date">Exam Date:</label>
+            <input type="date" id="exam_date" name="exam_date" required>
+
+            <label for="start_time">Study Start Time:</label>
+            <input type="time" id="start_time" name="start_time" required>
+
+            <label for="end_time">Study End Time:</label>
+            <input type="time" id="end_time" name="end_time" required>
+
+            <button type="submit">Generate Timetable</button>
+        </form>
+
+        <div id="timetable-output" class="output" style="display:none;"></div>
+        <p id="timetable-tip" style="display:none; font-style: italic; color: #5e3edb;"></p>
+        <button id="download-timetable-pdf" class="copy-btn" style="display:none;">Download Timetable PDF</button>
+        <button id="copy-timetable" class="copy-btn" style="display:none;">Copy Timetable</button>
+    </div>
+
+    <!-- Notes Summarization Section -->
+    <div id="summary" class="section">
+        <h2>Summarize Notes</h2>
+        <form id="summary-form">
+            <label for="notes">Paste your notes/content here:</label>
+            <textarea id="notes" name="notes" rows="6" required></textarea>
+            <button type="submit">Summarize</button>
+        </form>
+        <div id="summary-output" class="output" style="display:none;"></div>
+        <button id="copy-summary" class="copy-btn" style="display:none;">Copy Summary & Quizzes</button>
+        <button id="download-summary-pdf" class="copy-btn" style="display:none;">Download Summary PDF</button>
+    </div>
+
+    <script src="./static/js/script.js"></script>
+    <script>
+        // Optional: small floating confetti particles on landing page
+        for(let i=0;i<30;i++){
+            let confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random()*100 + 'vw';
+            confetti.style.animationDelay = Math.random()*4 + 's';
+            confetti.style.backgroundColor = `hsl(${Math.random()*360}, 70%, 80%)`;
+            document.body.appendChild(confetti);
+        }
+    </script>
+    <!-- About / Features Section -->
+<div id="about" class="section">
+    <h2>Why Use AceAhead?</h2>
+    <ul style="list-style-type: disc; padding-left: 20px; font-size: 16px; line-height: 1.8;">
+        <li>Organize your study sessions efficiently with personalized timetables.</li>
+        <li>Quickly summarize notes to save time and revise effectively.</li>
+        <li>Download PDFs of your timetable and summaries for offline use.</li>
+    </ul>
+</div>
+
+<!-- Footer -->
+<footer style="text-align: center; padding: 20px 10px; background: #f3eaff; color: #5e3edb; font-size: 14px;">
+    &copy; 2025 AceAhead. All rights reserved.
+</footer>
+
+</body>
+</html>
